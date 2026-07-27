@@ -1,0 +1,67 @@
+QURAN EDUCATORS ACADEMY — Brand Guide for AI Image Generation
+================================================================
+
+BRAND IDENTITY
+- Name: Quran Educators Academy
+- Slogan: "Learn Quran Online, Tajweed, Hifz & Islamic Education"
+- Industry: Online Islamic Education Platform
+- Tone: Scholarly, warm, inviting, spiritual, professional
+
+COLORS (use these exact hex values)
+- Primary:    #1B5E20 (Islamic Green) — headers, backgrounds
+- Accent:     #C8A951 (Gold) — highlights, CTAs, decorative elements
+- Dark:       #0A1A12 (Deep Green) — dark backgrounds
+- Light:      #FFFFFF (White) — text on dark backgrounds
+- Off-white:  #F8F8F8 — subtle backgrounds
+- Teal:       #004D40 — secondary accent
+
+TYPOGRAPHY
+- Headings: Montserrat (Bold) or Arabic Calligraphy style
+- Body: Poppins (Regular) or Jameel Noori Nastaleeq (Urdu)
+- Never use: Comic fonts, neon styles
+
+MOOD & STYLE
+- Islamic educational platform aesthetic
+- Scholarly yet approachable
+- Soft natural lighting, warm tones
+- Clean generous spacing, centered composition
+- Premium quality — never cheap or cartoon-like
+
+PREFERRED BACKGROUNDS
+- Mosque interior / architecture
+- Islamic geometric patterns
+- Green gradient (#1B5E20 to #0A1A12)
+- Quran pages / book textures
+- Starry night sky (spiritual)
+- Marble textures (light)
+- Gold abstract patterns
+
+VISUAL ELEMENTS
+- Islamic geometric patterns
+- Crescent moon and star
+- Mosque silhouettes
+- Arabic/Urdu calligraphy
+- Lanterns (fanous)
+- Prayer beads (tasbih)
+- Book / Quran imagery
+
+NEVER GENERATE
+- Emojis in the image
+- Cartoon or comic-style graphics
+- Neon colors
+- Cluttered or busy backgrounds
+- Misspelled text
+- Cheap-looking textures
+- Inappropriate imagery
+
+TEXT PLACEMENT RULES
+- Headline: top area, bold, white or gold
+- Subheadline: below headline, lighter weight
+- CTA: bottom area, rounded button style, gold background
+- Logo: always top-left corner
+- Footer: website + WhatsApp + app download at very bottom
+
+FOOTER CONTENT
+- Left: quraneducatorsacademy.blogspot.com
+- Center: Download the App
+- Right: WhatsApp +923344878692

@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Quran Educators Academy — Media Manager</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#0a1a12;color:#e0e0e0;min-height:100vh;padding:16px;max-width:480px;margin:0 auto}
+.header{text-align:center;padding:20px 0;border-bottom:1px solid #1a3a2a;margin-bottom:20px}
+.header h1{color:#C8A951;font-size:16px;letter-spacing:2px;font-weight:600}
+.header p{color:#6b9e7a;font-size:11px;margin-top:4px}
+.step{display:none}
+.step.active{display:block}
+.step-title{color:#C8A951;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;font-weight:600}
+.options{display:flex;flex-direction:column;gap:8px}
+.option-btn{background:#163446;border:1px solid #1a4a3a;color:#e0e0e0;padding:14px 16px;border-radius:8px;cursor:pointer;text-align:left;font-size:14px;transition:all .2s;width:100%}
+.option-btn:hover,.option-btn:active{background:#1a4a3a;border-color:#C8A951}
+.option-btn.selected{background:#1a4a3a;border-color:#C8A951;color:#C8A951}
+.option-btn .sub{color:#6b9e7a;font-size:11px;margin-top:2px}
+.topic-input{width:100%;background:#163446;border:1px solid #1a4a3a;color:#e0e0e0;padding:14px 16px;border-radius:8px;font-size:14px;outline:none}
+.topic-input:focus{border-color:#C8A951}
+.topic-input::placeholder{color:#4a7a5a}
+.output-section{margin-bottom:20px}
+.output-label{color:#C8A951;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:600}
+.output-box{background:#0a1520;border:1px solid #1a3a2a;border-radius:8px;padding:14px;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow-y:auto;color:#c0d0e0}
+.copy-btn{display:block;width:100%;padding:12px;background:#C8A951;color:#0a1a12;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px;text-transform:uppercase;letter-spacing:1px}
+.copy-btn:active{background:#9a8050}
+.copy-btn.copied{background:#2a6a4a;color:#fff}
+.hint{color:#4a7a5a;font-size:11px;margin-top:6px}
+.back-btn{background:none;border:1px solid #1a4a3a;color:#6b9e7a;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:12px;margin-bottom:16px}
+.back-btn:active{background:#1a4a3a}
+.new-btn{display:block;width:100%;padding:14px;background:#163446;color:#C8A951;border:1px solid #C8A951;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;text-align:center;margin-top:12px}
+.new-btn:active{background:#1a4a3a}
+.section-divider{border-top:1px solid #1a3a2a;margin:16px 0}
+.section-label{color:#6b9e7a;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:600}
+.rotation-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rotation-grid .option-btn{padding:10px 12px}
+.rotation-grid .option-btn .sub{font-size:10px}
+.tab-bar{display:flex;gap:4px;margin-bottom:16px}
+.tab-btn{flex:1;padding:10px;background:#163446;border:1px solid #1a4a3a;color:#6b9e7a;border-radius:8px;cursor:pointer;font-size:12px;text-align:center;font-weight:600}
+.tab-btn.active{background:#1a4a3a;border-color:#C8A951;color:#C8A951}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>QURAN EDUCATORS ACADEMY</h1>
+<p>Media Manager — Generate Ad Prompts for ChatGPT</p>
+</div>
+
+<div id="step1" class="step">
+<div class="step-title">Select Output Type</div>
+<div class="options">
+<button class="option-btn" onclick="selectOutputType('product')">Course Post (with course image)<div class="sub">Showcase a course — upload course image + logo</div></button>
+<button class="option-btn" onclick="selectOutputType('educational')">Educational Post (no course image)<div class="sub">Islamic knowledge content — upload logo only</div></button>
+<button class="option-btn" onclick="selectOutputType('multi')">Multi-Course Post<div class="sub">2 to 4 courses — collection / learning paths</div></button>
+</div>
+</div>
+
+<div id="step1b" class="step">
+<button class="back-btn" onclick="show('step1')">← Back</button>
+<div class="step-title">Select Language</div>
+<div class="options">
+<button class="option-btn" onclick="selectLang('en')">English<div class="sub">Default — English text on ad</div></button>
+<button class="option-btn" onclick="selectLang('ur')">Urdu (اردو)<div class="sub">Jamil Noori Nastaleeq for body, decorative font for headings</div></button>
+</div>
+</div>
+
+<!-- COURSE POST FLOW -->
+<div id="step2-product" class="step">
+<button class="back-btn" onclick="show('step1b')">← Back</button>
+<div class="step-title">Select Course</div>
+<div class="options" id="productOptions"></div>
+</div>
+
+<div id="step3-product" class="step">
+<button class="back-btn" onclick="show('step2-product')">← Back</button>
+<div class="step-title">Select Template</div>
+<div class="options" id="templateOptions"></div>
+</div>
+
+<div id="step4-product" class="step">
+<button class="back-btn" onclick="show('step3-product')">← Back</button>
+<div class="step-title">Reference Image</div>
+<p class="hint" style="margin-bottom:12px">Upload a reference image to ChatGPT to guide visual style</p>
+<div class="options">
+<button class="option-btn" onclick="selectRef('product',true)">Yes — I have a reference image<div class="sub">ChatGPT will follow its visual elements + your course image/logo</div></button>
+<button class="option-btn" onclick="selectRef('product',false)">No — Generate from scratch<div class="sub">Standard premium style, no reference needed</div></button>
+</div>
+</div>
+
+<div id="step5-product" class="step">
+<button class="back-btn" onclick="show('step4-product')">← Back</button>
+<div class="step-title">Select Color Theme</div>
+<div class="rotation-grid" id="colorThemeOptions"></div>
+</div>
+
+<div id="step6-product" class="step">
+<button class="back-btn" onclick="show('step5-product')">← Back</button>
+<div class="step-title">Select Typography</div>
+<div class="rotation-grid" id="typographyOptions"></div>
+</div>
+
+<div id="step7-product" class="step">
+<button class="back-btn" onclick="show('step6-product')">← Back</button>
+<div class="step-title">Select Layout</div>
+<div class="rotation-grid" id="layoutOptions"></div>
+</div>
+
+<div id="step8-product" class="step">
+<button class="back-btn" onclick="show('step7-product')">← Back</button>
+<div class="step-title">Select Camera + Lighting</div>
+<div class="rotation-grid" id="cameraLightOptions"></div>
+</div>
+
+<div id="step9-product" class="step">
+<button class="back-btn" onclick="show('step8-product')">← Back</button>
+<div class="step-title">Select Background + Story</div>
+<div class="rotation-grid" id="bgStoryOptions"></div>
+</div>
+
+<div id="step10-product" class="step">
+<button class="back-btn" onclick="show('step9-product')">← Back</button>
+<div class="step-title">Text Density</div>
+<div class="options" id="productDensityOptions"></div>
+</div>
+
+<!-- EDUCATIONAL POST FLOW -->
+<div id="step2-edu" class="step">
+<button class="back-btn" onclick="show('step1b')">← Back</button>
+<div class="step-title">Select Category</div>
+<div class="options" id="categoryOptions"></div>
+</div>
+
+<div id="step3-edu" class="step">
+<button class="back-btn" onclick="show('step2-edu')">← Back</button>
+<div class="step-title">Select Template</div>
+<div class="options" id="eduTemplateOptions"></div>
+</div>
+
+<div id="step4-edu" class="step">
+<button class="back-btn" onclick="show('step3-edu')">← Back</button>
+<div class="step-title">Reference Image</div>
+<p class="hint" style="margin-bottom:12px">Upload a reference image to ChatGPT to guide visual style</p>
+<div class="options">
+<button class="option-btn" onclick="selectRef('edu',true)">Yes — I have a reference image<div class="sub">ChatGPT will follow its visual elements + your logo</div></button>
+<button class="option-btn" onclick="selectRef('edu',false)">No — Generate from scratch<div class="sub">Standard premium style, no reference needed</div></button>
+</div>
+</div>
+
+<div id="step5-edu" class="step">
+<button class="back-btn" onclick="show('step4-edu')">← Back</button>
+<div class="step-title">Select Color Theme</div>
+<div class="rotation-grid" id="eduColorThemeOptions"></div>
+</div>
+
+<div id="step6-edu" class="step">
+<button class="back-btn" onclick="show('step5-edu')">← Back</button>
+<div class="step-title">Select Typography</div>
+<div class="rotation-grid" id="eduTypographyOptions"></div>
+</div>
+
+<div id="step7-edu" class="step">
+<button class="back-btn" onclick="show('step6-edu')">← Back</button>
+<div class="step-title">Select Layout</div>
+<div class="rotation-grid" id="eduLayoutOptions"></div>
+</div>
+
+<div id="step8-edu" class="step">
+<button class="back-btn" onclick="show('step7-edu')">← Back</button>
+<div class="step-title">Select Camera + Lighting</div>
+<div class="rotation-grid" id="eduCameraLightOptions"></div>
+</div>
+
+<div id="step9-edu" class="step">
+<button class="back-btn" onclick="show('step8-edu')">← Back</button>
+<div class="step-title">Select Background + Story</div>
+<div class="rotation-grid" id="eduBgStoryOptions"></div>
+</div>
+
+<div id="step10-edu" class="step">
+<button class="back-btn" onclick="show('step9-edu')">← Back</button>
+<div class="step-title">Enter Topic / Headline (Optional)</div>
+<p class="hint" style="margin-bottom:12px">Leave empty and ChatGPT will generate a topic based on your selected category and theme.</p>
+<input type="text" class="topic-input" id="eduTopicInput" placeholder="Optional — type a topic or leave blank...">
+<button class="option-btn" style="margin-top:12px" onclick="renderEduDensity();show('step11-edu')">Next →</button>
+</div>
+
+<div id="step11-edu" class="step">
+<button class="back-btn" onclick="show('step10-edu')">← Back</button>
+<div class="step-title">Text Density</div>
+<div class="options" id="eduDensityOptions"></div>
+</div>
+
+<!-- MULTI-COURSE FLOW -->
+<div id="step2-multi" class="step">
+<button class="back-btn" onclick="show('step1b')">← Back</button>
+<div class="step-title">How Many Courses?</div>
+<div class="options">
+<button class="option-btn" onclick="setMultiCount(2)">2 Courses<div class="sub">Compare / learning path</div></button>
+<button class="option-btn" onclick="setMultiCount(3)">3 Courses<div class="sub">Course trio / bundle</div></button>
+<button class="option-btn" onclick="setMultiCount(4)">4 Courses<div class="sub">Full learning catalog</div></button>
+</div>
+</div>
+
+<div id="step3-multi" class="step">
+<button class="back-btn" onclick="show('step2-multi')">← Back</button>
+<div class="step-title">Pick <span id="multiCountLabel">2</span> Courses</div>
+<p class="hint" style="margin-bottom:12px">Tap to select. <span id="multiRemain">2 remaining</span></p>
+<div class="options" id="multiProductOptions"></div>
+<button class="option-btn" style="margin-top:12px;display:none" id="multiDoneBtn" onclick="multiProductDone()">Done — Next →</button>
+</div>
+
+<div id="step4-multi" class="step">
+<button class="back-btn" onclick="show('step3-multi')">← Back</button>
+<div class="step-title">Select Template</div>
+<div class="options" id="multiTemplateOptions"></div>
+</div>
+
+<div id="step5-multi" class="step">
+<button class="back-btn" onclick="show('step4-multi')">← Back</button>
+<div class="step-title">Reference Image</div>
+<p class="hint" style="margin-bottom:12px">Upload a reference image to ChatGPT to guide visual style</p>
+<div class="options">
+<button class="option-btn" onclick="selectMultiRef(true)">Yes — I have a reference image<div class="sub">ChatGPT will follow its visual elements + your courses/logo</div></button>
+<button class="option-btn" onclick="selectMultiRef(false)">No — Generate from scratch<div class="sub">Standard premium style, no reference needed</div></button>
+</div>
+</div>
+
+<div id="step6-multi" class="step">
+<button class="back-btn" onclick="show('step5-multi')">← Back</button>
+<div class="step-title">Select Color Theme</div>
+<div class="rotation-grid" id="multiColorThemeOptions"></div>
+</div>
+
+<div id="step7-multi" class="step">
+<button class="back-btn" onclick="show('step6-multi')">← Back</button>
+<div class="step-title">Select Typography</div>
+<div class="rotation-grid" id="multiTypographyOptions"></div>
+</div>
+
+<div id="step8-multi" class="step">
+<button class="back-btn" onclick="show('step7-multi')">← Back</button>
+<div class="step-title">Select Layout</div>
+<div class="rotation-grid" id="multiLayoutOptions"></div>
+</div>
+
+<div id="step9-multi" class="step">
+<button class="back-btn" onclick="show('step8-multi')">← Back</button>
+<div class="step-title">Select Camera + Lighting</div>
+<div class="rotation-grid" id="multiCameraLightOptions"></div>
+</div>
+
+<div id="step10-multi" class="step">
+<button class="back-btn" onclick="show('step9-multi')">← Back</button>
+<div class="step-title">Select Background + Story</div>
+<div class="rotation-grid" id="multiBgStoryOptions"></div>
+</div>
+
+<div id="step11-multi" class="step">
+<button class="back-btn" onclick="show('step10-multi')">← Back</button>
+<div class="step-title">Text Density</div>
+<div class="options" id="multiDensityOptions"></div>
+</div>
+
+<!-- OUTPUT SCREEN -->
+<div id="output" class="step">
+<button class="back-btn" onclick="resetAll()">← Start Over</button>
+<div class="step-title" id="outputTitle">Generated Output</div>
+
+<div class="output-section">
+<div class="output-label">📋 How to Use (3-Step Workflow)</div>
+<div class="output-box" style="max-height:none;color:#C8A951;font-size:12px;line-height:2">
+<b>Step 1:</b> Copy the prompt below<br>
+<b>Step 2:</b> Paste in ChatGPT → ChatGPT generates a fine-grained image prompt<br>
+<b>Step 3:</b> Copy that fine-grained prompt → Paste in ChatGPT again to generate the image
+</div>
+</div>
+
+<div class="output-section" id="rotationSummary" style="display:none">
+<div class="output-label">Auto-Selected Visual Settings</div>
+<div class="output-box" id="rotationDetails" style="max-height:none;color:#6b9e7a;font-size:11px;line-height:1.8"></div>
+</div>
+
+<div class="output-section">
+<div class="output-label">Meta Prompt (Copy This)</div>
+<p class="hint" id="uploadHint">Paste in ChatGPT to get a fine-grained image generation prompt</p>
+<div class="output-box" id="imagePrompt"></div>
+<button class="copy-btn" onclick="copyText('imagePrompt')">Copy Meta Prompt</button>
+</div>
+
+<button class="new-btn" onclick="resetAll()">+ Create Another Post</button>
+</div>
+
+<script>
+let DATA = {};
+
+async function loadData() {
+  try {
+    const [prodRes, brandRes] = await Promise.all([
+      fetch('products.json'),
+      fetch('brand.json')
+    ]);
+    const products = await prodRes.json();
+    const brand = await brandRes.json();
+    DATA = { ...brand, products };
+  } catch(e) {
+    console.error('Failed to load data files:', e);
+    alert('Failed to load products.json or brand.json. Make sure both files are in the same folder as media_manager.html.');
+  }
+}
+
+let state = {
+  outputType: null,
+  lang: 'en',
+  product: null,
+  template: null,
+  hasRef: false,
+  colorTheme: null,
+  typography: null,
+  layout: null,
+  camera: null,
+  lighting: null,
+  background: null,
+  visualStory: null,
+  textDensity: null,
+  category: null,
+  topic: null,
+  multiCount: 0,
+  multiPicked: [],
+  multiTemplate: null,
+  multiHasRef: false
+};
+
+function show(id) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function selectOutputType(t) {
+  state.outputType = t;
+  show('step1b');
+}
+
+function selectLang(l) {
+  state.lang = l;
+  if (state.outputType === 'product') {
+    renderProductList();
+    show('step2-product');
+  } else if (state.outputType === 'educational') {
+    renderCategoryList();
+    show('step2-edu');
+  } else {
+    show('step2-multi');
+  }
+}
+
+function renderList(containerId, items, renderFn) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  items.forEach((item, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = renderFn(item, i);
+    btn.onclick = () => {
+      if (containerId.includes('Density')) state.textDensity = item;
+      else if (containerId.includes('Template')) state.template = item;
+      else if (containerId.includes('product') && !containerId.includes('Density')) state.product = item;
+      else if (containerId.includes('ColorTheme') || containerId.includes('colorTheme')) state.colorTheme = item;
+      else if (containerId.includes('Typography') || containerId.includes('typography')) state.typography = item;
+      else if (containerId.includes('Layout') || containerId.includes('layout')) state.layout = item;
+      else if (containerId.includes('CameraLight') || containerId.includes('cameraLight')) {
+        state.camera = item;
+        state.lighting = item;
+      }
+      else if (containerId.includes('BgStory') || containerId.includes('bgStory')) {
+        state.visualStory = item;
+        state.background = item;
+      }
+      else if (containerId.includes('category')) state.category = item;
+
+      const suffix = containerId.includes('edu') ? '-edu' : (containerId.includes('multi') ? '-multi' : '-product');
+
+      if (containerId.includes('Density') && suffix === '-product') {
+        generateCoursePost();
+      } else if (containerId.includes('Density') && suffix === '-edu') {
+        generateEducationalPost();
+      } else if (containerId.includes('Density') && suffix === '-multi') {
+        generateMultiCourse();
+      } else if (containerId.includes('product') && !containerId.includes('Density') && !containerId.includes('multi')) {
+        show('step3' + suffix);
+        renderList('templateOptions', DATA.templates, t => `<div>${t.name}</div><div class="sub">${t.size}</div>`);
+        document.getElementById('templateOptions').querySelectorAll('.option-btn').forEach((btn, idx) => {
+          btn.onclick = () => {
+            state.template = DATA.templates[idx];
+            show('step4-product');
+          };
+        });
+      } else if (containerId.includes('Template') && suffix === '-product') {
+        show('step4' + suffix);
+      } else if (containerId.includes('ColorTheme') && suffix === '-product') {
+        show('step6' + suffix);
+      } else if (containerId.includes('Typography') && suffix === '-product') {
+        show('step7' + suffix);
+      } else if (containerId.includes('Layout') && suffix === '-product') {
+        show('step8' + suffix);
+      } else if (containerId.includes('CameraLight') && suffix === '-product') {
+        show('step9' + suffix);
+      } else if (containerId.includes('BgStory') && suffix === '-product') {
+        renderList('productDensityOptions', DATA.textDensities, d => `<div>${d.name}</div><div class="sub">${d.desc}</div>`);
+        show('step10' + suffix);
+      }
+      else if (containerId.includes('category')) {
+        show('step3-edu');
+        renderList('eduTemplateOptions', DATA.templates, t => `<div>${t.name}</div><div class="sub">${t.size}</div>`);
+        document.getElementById('eduTemplateOptions').querySelectorAll('.option-btn').forEach((btn, idx) => {
+          btn.onclick = () => {
+            state.template = DATA.templates[idx];
+            show('step4-edu');
+          };
+        });
+      } else if (containerId.includes('Template') && suffix === '-edu') {
+        show('step4' + suffix);
+      } else if (containerId.includes('ColorTheme') && suffix === '-edu') {
+        show('step6' + suffix);
+      } else if (containerId.includes('Typography') && suffix === '-edu') {
+        show('step7' + suffix);
+      } else if (containerId.includes('Layout') && suffix === '-edu') {
+        show('step8' + suffix);
+      } else if (containerId.includes('CameraLight') && suffix === '-edu') {
+        show('step9' + suffix);
+      } else if (containerId.includes('BgStory') && suffix === '-edu') {
+        renderList('eduDensityOptions', DATA.textDensities, d => `<div>${d.name}</div><div class="sub">${d.desc}</div>`);
+        show('step10' + suffix);
+      }
+      else if (containerId.includes('ColorTheme') && suffix === '-multi') {
+        show('step7' + suffix);
+      } else if (containerId.includes('Typography') && suffix === '-multi') {
+        show('step8' + suffix);
+      } else if (containerId.includes('Layout') && suffix === '-multi') {
+        show('step9' + suffix);
+      } else if (containerId.includes('CameraLight') && suffix === '-multi') {
+        show('step10' + suffix);
+      } else if (containerId.includes('BgStory') && suffix === '-multi') {
+        renderList('multiDensityOptions', DATA.textDensities, d => `<div>${d.name}</div><div class="sub">${d.desc}</div>`);
+        show('step11' + suffix);
+      }
+    };
+    c.appendChild(btn);
+  });
+}
+
+function renderEduDensity() {
+  renderList('eduDensityOptions', DATA.textDensities, d =>
+    `<div>${d.name}</div><div class="sub">${d.desc}</div>`
+  );
+}
+
+function renderProductList() {
+  renderList('productOptions', DATA.products, p =>
+    `<div>${p.name}</div><div class="sub">[${p.labels.join(', ')}] — ${p.level}</div>`
+  );
+}
+
+function renderCategoryList() {
+  renderList('categoryOptions', DATA.categories, c =>
+    `<div>[${c.key}] ${c.name}</div><div class="sub">${c.personality}</div>`
+  );
+}
+
+/* =====================================================
+   HEATMAP — Local PHP + JSON
+   ===================================================== */
+const API_URL = 'usage.php';
+
+let _usageLog = null;
+let _usageSaving = false;
+
+async function loadUsageLog() {
+  if (_usageLog) return _usageLog;
+  try {
+    const res = await fetch(API_URL);
+    if (res.ok) {
+      const data = await res.json();
+      _usageLog = (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
+      return _usageLog;
+    }
+  } catch(e) {}
+  try { _usageLog = JSON.parse(localStorage.getItem('qea_usage_log') || '{}'); } catch(e) { _usageLog = {}; }
+  return _usageLog;
+}
+
+async function saveUsageLog(log) {
+  _usageLog = log;
+  localStorage.setItem('qea_usage_log', JSON.stringify(log));
+  if (!_usageSaving) {
+    _usageSaving = true;
+    try {
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(log)
+      });
+    } catch(e) {}
+    _usageSaving = false;
+  }
+}
+
+async function recordUsage(category, key) {
+  const log = await loadUsageLog();
+  if (!log[category]) log[category] = {};
+  log[category][key] = (log[category][key] || 0) + 1;
+  await saveUsageLog(log);
+}
+
+async function smartRandomPick(items, category) {
+  const log = await loadUsageLog();
+  const heatmap = log[category] || {};
+  const maxCount = Math.max(0, ...Object.values(heatmap));
+  const scored = items.map(item => {
+    const key = item.key || item.name;
+    const count = heatmap[key] || 0;
+    return { item, weight: maxCount - count + 1 };
+  });
+  const total = scored.reduce((s, x) => s + x.weight, 0);
+  let r = Math.random() * total, cum = 0;
+  for (const { item, weight } of scored) { cum += weight; if (r <= cum) return item; }
+  return scored[scored.length - 1].item;
+}
+
+async function autoPickRotations(flow) {
+  const ct = await smartRandomPick(DATA.colorThemes, 'colorThemes');
+  const ty = await smartRandomPick(DATA.typography, 'typography');
+  const lo = await smartRandomPick(DATA.layouts, 'layouts');
+  const li = await smartRandomPick(DATA.lightings, 'lightings');
+  const bg = await smartRandomPick(DATA.backgrounds, 'backgrounds');
+  const vs = await smartRandomPick(DATA.visualStories, 'visualStories');
+  const log = await loadUsageLog();
+  const categories = ['colorThemes','typography','layouts','lightings','backgrounds','visualStories'];
+  const keys = [ct.key, ty.key, lo.key, li.key, bg.key, vs.key];
+  categories.forEach((cat, i) => {
+    if (!log[cat]) log[cat] = {};
+    log[cat][keys[i]] = (log[cat][keys[i]] || 0) + 1;
+  });
+  await saveUsageLog(log);
+  state.colorTheme = ct; state.typography = ty; state.layout = lo;
+  state.camera = li; state.lighting = li; state.background = bg; state.visualStory = vs;
+  return { ct, ty, lo, li, bg, vs };
+}
+
+function selectRef(flow, hasRef) {
+  state.hasRef = hasRef;
+  if (flow === 'product') {
+    if (hasRef) {
+      state.colorTheme = DATA.colorThemes[0];
+      state.typography = DATA.typography[0];
+      state.layout = DATA.layouts[0];
+      state.camera = { key: "eye_level", name: "Eye Level" };
+      state.lighting = { key: "soft_natural", name: "Soft Natural" };
+      state.background = DATA.backgrounds[0];
+      state.visualStory = DATA.visualStories[0];
+      renderList('productDensityOptions', DATA.textDensities, d =>
+        `<div>${d.name}</div><div class="sub">${d.desc}</div>`
+      );
+      show('step10-product');
+    } else {
+      autoPickRotations('product').then(() => {
+        renderList('productDensityOptions', DATA.textDensities, d =>
+          `<div>${d.name}</div><div class="sub">${d.desc}</div>`
+        );
+        show('step10-product');
+      }).catch(() => {
+        renderList('productDensityOptions', DATA.textDensities, d =>
+          `<div>${d.name}</div><div class="sub">${d.desc}</div>`
+        );
+        show('step10-product');
+      });
+    }
+  } else if (flow === 'edu') {
+    if (hasRef) {
+      state.colorTheme = DATA.colorThemes[0];
+      state.typography = DATA.typography[0];
+      state.layout = DATA.layouts[0];
+      state.camera = { key: "eye_level", name: "Eye Level" };
+      state.lighting = { key: "soft_natural", name: "Soft Natural" };
+      state.background = DATA.backgrounds[0];
+      state.visualStory = DATA.visualStories[0];
+      show('step10-edu');
+    } else {
+      autoPickRotations('edu').then(() => {
+        show('step10-edu');
+      }).catch(() => {
+        show('step10-edu');
+      });
+    }
+  }
+}
+
+function selectMultiRef(hasRef) {
+  state.multiHasRef = hasRef;
+  if (hasRef) {
+    state.colorTheme = DATA.colorThemes[0];
+    state.typography = DATA.typography[0];
+    state.layout = DATA.layouts[0];
+    state.camera = { key: "eye_level", name: "Eye Level" };
+    state.lighting = { key: "soft_natural", name: "Soft Natural" };
+    state.background = DATA.backgrounds[0];
+    state.visualStory = DATA.visualStories[0];
+    renderList('multiDensityOptions', DATA.textDensities, d =>
+      `<div>${d.name}</div><div class="sub">${d.desc}</div>`
+    );
+    show('step11-multi');
+  } else {
+    autoPickRotations('multi').then(() => {
+      renderList('multiDensityOptions', DATA.textDensities, d =>
+        `<div>${d.name}</div><div class="sub">${d.desc}</div>`
+      );
+      show('step11-multi');
+    }).catch(() => {
+      renderList('multiDensityOptions', DATA.textDensities, d =>
+        `<div>${d.name}</div><div class="sub">${d.desc}</div>`
+      );
+      show('step11-multi');
+    });
+  }
+}
+
+function setMultiCount(n) {
+  state.multiCount = n;
+  state.multiPicked = [];
+  document.getElementById('multiCountLabel').textContent = n;
+  document.getElementById('multiRemain').textContent = n + ' remaining';
+  document.getElementById('multiDoneBtn').style.display = 'none';
+  show('step3-multi');
+  renderMultiProducts();
+}
+
+function renderMultiProducts() {
+  const c = document.getElementById('multiProductOptions');
+  c.innerHTML = '';
+  DATA.products.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    const picked = state.multiPicked.includes(i);
+    if (picked) btn.classList.add('selected');
+    const checkMark = picked ? '✓ ' : '';
+    btn.innerHTML = `<div>${checkMark}${p.name}</div><div class="sub">[${p.labels.join(', ')}] — ${p.level}</div>`;
+    btn.onclick = () => {
+      if (picked) { state.multiPicked = state.multiPicked.filter(x => x !== i); }
+      else if (state.multiPicked.length < state.multiCount) { state.multiPicked.push(i); }
+      const remain = state.multiCount - state.multiPicked.length;
+      document.getElementById('multiRemain').textContent = remain > 0 ? remain + ' remaining' : 'All selected!';
+      document.getElementById('multiDoneBtn').style.display = state.multiPicked.length === state.multiCount ? 'block' : 'none';
+      renderMultiProducts();
+    };
+    c.appendChild(btn);
+  });
+}
+
+function multiProductDone() {
+  show('step4-multi');
+  renderList('multiTemplateOptions', DATA.templates, t => `<div>${t.name}</div><div class="sub">${t.size}</div>`);
+  document.getElementById('multiTemplateOptions').querySelectorAll('.option-btn').forEach((btn, idx) => {
+    btn.onclick = () => {
+      state.multiTemplate = DATA.templates[idx];
+      show('step5-multi');
+    };
+  });
+}
+
+function refSection(hasRef) {
+  if (!hasRef) return '';
+  return `
+REFERENCE IMAGE (CRITICAL):
+- I'm also uploading a REFERENCE IMAGE for visual direction
+- FOLLOW the visual elements and theme of the reference image EXACTLY
+- Copy the reference image's: composition, layout, color palette,
+  typography style, lighting, mood, and visual treatment
+- Ignore all LAYOUT instructions below — use the reference image's layout instead
+- Apply the reference image's overall visual approach to this Quran Educators Academy post
+- Keep Quran Educators Academy brand identity (logo, course image) but
+  match the reference image's visual style completely
+`;
+}
+
+function langSection() {
+  if (state.lang !== 'ur') return '';
+  return `
+LANGUAGE: URDU (اردو) — ALL visible text on the ad must be in Urdu script
+- Heading font: Use a decorative Urdu display font (e.g. Jameel Noori Nastaleeq Kasheeda or similar ornamental Nastaleeq) for headlines and CTA
+- Body font: Use Jamil Noori Nastaleeq for all body text, taglines, subheadlines
+- EXCEPTIONS — Keep these in ENGLISH: brand name "Quran Educators Academy", course names (e.g. "Tajweed ul Quran", "Hifz"), CTA button text ("Enroll Now", "Start Learning"), website "quraneducatorsacademy.blogspot.com", app download text
+- CRITICAL TEXT RULES for Urdu:
+  - Write clean, simple, correct Urdu — no extra dots, no extra zabar, zeer, pesh
+  - Do NOT add calligraphic decorative symbols or decorative diacritics
+  - Keep text minimal and clean — plain Urdu words without ornamental marks
+  - Use standard modern Urdu spelling, not archaic/poetic diacritics
+  - All text must read naturally like clean printed Urdu newspaper text
+  - Double-check every Urdu word for correct spelling and proper letter joining
+`;
+}
+
+function generateCoursePost() {
+  const p = state.product, t = state.template, td = state.textDensity;
+  const ct = state.colorTheme, ty = state.typography, lo = state.layout;
+  const li = state.lighting, bg = state.background, vs = state.visualStory;
+
+  const maxLines = td.key === 'minimal' ? 2 : (td.key === 'standard' ? 3 : (td.key === 'detailed' ? 4 : 5));
+
+  let textLines = [];
+  textLines.push(`Headline: "${p.name.toUpperCase()}"`);
+  if (td.sub) textLines.push(`Subheadline: "${p.tagline}"`);
+  if (td.body && p.benefits.length) {
+    const bc = td.bodyMax;
+    const bt = p.benefits.slice(0, bc).join(' | ');
+    textLines.push(`Body: "${bt}"`);
+  }
+  textLines.push(`CTA: "${p.ai.cta}"`);
+  const textContent = textLines.join(' | ');
+
+  const refNote = state.hasRef ? 'Reference Image: I will upload one. Follow its visual style.' : 'No reference image.';
+  const langNote = state.lang === 'ur' ? 'Language: URDU — all text in Urdu script except brand/course names in English.' : 'Language: ENGLISH.';
+
+  const imagePrompt = `Create an image generation prompt for a Quran Educators Academy course post.
+
+PARAMS:
+- Course: ${p.name} — "${p.tagline}" (${p.level})
+- Template: ${t.size}
+- Colors: ${ct.primary} primary, ${ct.accent} accent
+- Typography: ${ty.name}
+- Layout: ${lo.name}
+- Camera: ${state.camera.name}
+- Lighting: ${li.name}
+- Background: ${bg.name}
+- Mood: ${p.ai.mood}
+- Text: ${textContent}
+- Max lines: ${maxLines}
+${refNote}
+${langNote}
+
+OUTPUT: A single image generation prompt (150-250 words max). Include:
+- Subject & composition (layout, logo position, text placement)
+- Colors with hex codes, typography with sizes
+- Background, lighting, visual elements (Islamic patterns, geometric motifs)
+- Exact text content on image
+- Footer: website + WhatsApp + app download
+- Style: mobile-first, 70% visual / 30% text, no emojis on image
+
+Keep it detailed but concise — no fluff, no repetition. Write the prompt only, no explanations.
+
+---
+
+After the prompt, write "---" then generate a FACEBOOK CAPTION:
+
+- Start with Bismillah or Islamic greeting
+- ${state.lang === 'ur' ? 'Write in URDU (اردو) + Roman Urdu mix' : 'Write in English'}
+- Course name + what students will learn
+- 3-4 benefits with ✅ bullets
+- Engagement question
+- "Enroll Now" CTA
+- "Share with someone who needs this" CTA
+- "Follow @QuranEducatorsAcademy" CTA
+- "Install Now — Google Play" with link: https://play.google.com/store/apps/details?id=com.nfapps.find_my_tutor
+- Hashtags: #QuranEducatorsAcademy #LearnQuran #${p.name.replace(/\s+/g, '')} #IslamicEducation
+- Emojis in caption only, not on image`;
+
+  showOutput('Course Post', imagePrompt, 'Paste in ChatGPT → Copy the prompt it generates → Use for image generation');
+}
+
+function generateEducationalPost() {
+  const cat = state.category, t = state.template, td = state.textDensity;
+  const ct = state.colorTheme, ty = state.typography, lo = state.layout;
+  const li = state.lighting, bg = state.background, vs = state.visualStory;
+  const topic = document.getElementById('eduTopicInput').value.trim();
+  const hasTopic = topic.length > 0;
+
+  const maxLines = td.key === 'minimal' ? 2 : (td.key === 'standard' ? 3 : (td.key === 'detailed' ? 4 : 5));
+
+  const refNote = state.hasRef ? 'Reference Image: I will upload one. Follow its visual style.' : 'No reference image.';
+  const langNote = state.lang === 'ur' ? 'Language: URDU — all text in Urdu script except brand name in English.' : 'Language: ENGLISH.';
+
+  const imagePrompt = `Create an image generation prompt for a Quran Educators Academy educational post.
+
+PARAMS:
+- Category: [${cat.key}] ${cat.name} — ${cat.personality}
+${hasTopic ? `- Topic: "${topic}"` : `- Topic: Generate a compelling headline for this category`}
+- Template: ${t.size}
+- Colors: ${ct.primary} primary, ${ct.accent} accent
+- Typography: ${ty.name}
+- Layout: ${lo.name}
+- Lighting: ${li.name}
+- Background: ${bg.name}
+- Mood: Educational, scholarly, Islamic
+- Max lines: ${maxLines}
+${refNote}
+${langNote}
+
+OUTPUT: A single image generation prompt (150-250 words max). Include:
+- Subject & composition (layout, logo position, text placement)
+- Colors with hex codes, typography with sizes
+- Background, lighting, Islamic visual elements (geometric patterns, arches, crescent, calligraphy)
+- Exact text content on image
+- Footer: website + WhatsApp + app download
+- Style: mobile-first, 70% visual / 30% text, no emojis on image, elegant & reverent
+
+Keep it detailed but concise — no fluff, no repetition. Write the prompt only, no explanations.
+
+---
+
+After the prompt, write "---" then generate a FACEBOOK CAPTION:
+
+- Start with Bismillah or Islamic greeting
+- ${state.lang === 'ur' ? 'Write in URDU (اردو) + Roman Urdu mix' : 'Write in English'}
+- Key points with ✅ bullets
+- Engagement question
+- "Start Learning Now" CTA
+- "Share with someone who needs this" CTA
+- "Follow @QuranEducatorsAcademy" CTA
+- "Install Now — Google Play" with link: https://play.google.com/store/apps/details?id=com.nfapps.find_my_tutor
+- Hashtags: #QuranEducatorsAcademy #${cat.name.replace(/\s+/g, '')} #IslamicEducation #LearnQuran
+- Emojis in caption only, not on image`;
+
+  showOutput('Educational Post', imagePrompt, 'Paste in ChatGPT → Copy the prompt it generates → Use for image generation');
+}
+
+function generateMultiCourse() {
+  const picked = state.multiPicked.map(i => DATA.products[i]);
+  const t = state.multiTemplate, td = state.textDensity;
+  const ct = state.colorTheme, ty = state.typography, lo = state.layout;
+  const li = state.lighting, bg = state.background, vs = state.visualStory;
+  const n = picked.length;
+
+  const maxLines = td.key === 'minimal' ? 2 : (td.key === 'standard' ? 3 : (td.key === 'detailed' ? 4 : 5));
+  const courseNames = picked.map(p => p.name).join(', ');
+
+  const refNote = state.hasRef ? 'Reference Image: I will upload one. Follow its visual style.' : 'No reference image.';
+  const langNote = state.lang === 'ur' ? 'Language: URDU — all text in Urdu script except brand/course names in English.' : 'Language: ENGLISH.';
+
+  const imagePrompt = `Create an image generation prompt for a Quran Educators Academy multi-course post.
+
+PARAMS:
+- Courses (${n}): ${courseNames}
+- Template: ${t.size}
+- Colors: ${ct.primary} primary, ${ct.accent} accent
+- Typography: ${ty.name}
+- Layout: ${lo.name}
+- Camera: ${state.camera.name}
+- Lighting: ${li.name}
+- Background: ${bg.name}
+- Mood: Educational, inspiring
+- Max lines: ${maxLines}
+${refNote}
+${langNote}
+
+OUTPUT: A single image generation prompt (150-250 words max). Include:
+- Subject & composition (arrange ${n} courses as a collection, logo position, text)
+- Colors with hex codes, typography with sizes
+- Background, lighting, Islamic visual elements
+- Generate headline + subheadline for the collection
+- Footer: website + WhatsApp + app download
+- Style: mobile-first, 70% visual / 30% text, no emojis on image
+
+Keep it detailed but concise — no fluff, no repetition. Write the prompt only, no explanations.
+
+---
+
+After the prompt, write "---" then generate a FACEBOOK CAPTION:
+
+- Start with Bismillah or Islamic greeting
+- ${state.lang === 'ur' ? 'Write in URDU (اردو) + Roman Urdu mix' : 'Write in English'}
+- List all courses with ✅ bullets
+- Engagement question (which course would you choose?)
+- "Enroll Now" CTA
+- "Share with friends & family" CTA
+- "Follow @QuranEducatorsAcademy" CTA
+- "Install Now — Google Play" with link: https://play.google.com/store/apps/details?id=com.nfapps.find_my_tutor
+- Hashtags: #QuranEducatorsAcademy #LearnQuran #IslamicEducation #QuranOnline #Tajweed #Hifz
+- Emojis in caption only, not on image`;
+
+  showOutput('Multi-Course Media', imagePrompt, 'Paste in ChatGPT → Copy the prompt it generates → Use for image generation');
+}
+
+function showOutput(title, img, hint) {
+  document.getElementById('outputTitle').textContent = title;
+  document.getElementById('imagePrompt').textContent = img;
+  document.getElementById('uploadHint').textContent = hint;
+  const sumEl = document.getElementById('rotationSummary');
+  const detEl = document.getElementById('rotationDetails');
+  if (!state.hasRef && state.colorTheme) {
+    detEl.innerHTML = [
+      `Color Theme: <b>${state.colorTheme.name}</b>`,
+      `Typography: <b>${state.typography.name}</b>`,
+      `Layout: <b>${state.layout.name}</b>`,
+      `Lighting: <b>${state.lighting.name}</b>`,
+      `Background: <b>${state.background.name}</b>`,
+      `Visual Story: <b>${state.visualStory.name}</b>`
+    ].join('<br>');
+    sumEl.style.display = 'block';
+  } else {
+    sumEl.style.display = 'none';
+  }
+
+  show('output');
+}
+
+function copyText(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById(id).nextElementSibling;
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy Meta Prompt'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function resetAll() {
+  state = {
+    outputType: null, lang: 'en', product: null, template: null, hasRef: false,
+    colorTheme: null, typography: null, layout: null, camera: null,
+    lighting: null, background: null, visualStory: null, textDensity: null,
+    category: null, topic: null, multiCount: 0, multiPicked: [],
+    multiTemplate: null, multiHasRef: false
+  };
+  document.getElementById('eduTopicInput').value = '';
+  document.getElementById('multiDoneBtn').style.display = 'none';
+  show('step1');
+}
+
+loadData().then(() => show('step1'));
+</script>
+</body>
+</html>

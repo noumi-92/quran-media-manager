@@ -1,0 +1,116 @@
+{
+  "brand": {
+    "name": "Quran Educators Academy",
+    "tagline": "Learn Quran Online, Tajweed, Hifz & Islamic Education",
+    "website": "quraneducatorsacademy.blogspot.com",
+    "whatsapp": "+923344878692",
+    "youtube": "@QuranEducatorsAcademy",
+    "facebook": "quraneducatorsacademy",
+    "app_url": "https://play.google.com/store/apps/details?id=com.nfapps.find_my_tutor"
+  },
+  "templates": [
+    { "key": "instagram_post", "name": "Instagram Post", "size": "1080x1350" },
+    { "key": "instagram_story", "name": "Instagram Story", "size": "1080x1920" },
+    { "key": "facebook_post", "name": "Facebook Post", "size": "1200x1200" },
+    { "key": "facebook_ad", "name": "Facebook Ad", "size": "1200x628" },
+    { "key": "facebook_cover", "name": "Facebook Cover", "size": "1640x624" },
+    { "key": "youtube_thumbnail", "name": "YouTube Thumbnail", "size": "1280x720" },
+    { "key": "whatsapp_status", "name": "WhatsApp Status", "size": "1080x1920" },
+    { "key": "poster", "name": "Poster", "size": "2480x3508" },
+    { "key": "website_banner", "name": "Website Banner", "size": "1920x600" },
+    { "key": "app_promo", "name": "App Promo", "size": "1080x1080" },
+    { "key": "google_display", "name": "Google Display", "size": "1200x628" }
+  ],
+  "colorThemes": [
+    { "key": "islamic_green", "name": "Islamic Green + Gold", "primary": "#1B5E20", "accent": "#C8A951", "feel": "Classic Islamic identity — scholarly and spiritual" },
+    { "key": "teal_gold", "name": "Deep Teal + Gold", "primary": "#004D40", "accent": "#FFD700", "feel": "Serene, scholarly, premium" },
+    { "key": "navy_gold", "name": "Navy + Gold", "primary": "#1A237E", "accent": "#C9A84C", "feel": "Royal, commanding, academic" },
+    { "key": "emerald", "name": "Emerald + White", "primary": "#00695C", "accent": "#FFFFFF", "feel": "Fresh, vibrant, clean" },
+    { "key": "forest_cream", "name": "Forest Green + Cream", "primary": "#1B3A1B", "accent": "#F5F5DC", "feel": "Natural, organic, warm" },
+    { "key": "midnight_gold", "name": "Midnight Blue + Gold", "primary": "#0D1B2A", "accent": "#FFD700", "feel": "Celestial, spiritual, night sky" },
+    { "key": "white_green", "name": "White + Green", "primary": "#FFFFFF", "accent": "#2E7D32", "feel": "Clean, modern, fresh" },
+    { "key": "warm_gold", "name": "Warm Gold + Dark", "primary": "#B8860B", "accent": "#1A1A1A", "feel": "Lantern warmth, evening study" },
+    { "key": "slate_teal", "name": "Slate + Teal", "primary": "#37474F", "accent": "#00897B", "feel": "Contemporary, professional" },
+    { "key": "pearl_gold", "name": "Pearl + Gold", "primary": "#F8F8F8", "accent": "#B5995A", "feel": "Elegant, minimal, premium" }
+  ],
+  "typography": [
+    { "key": "modern", "name": "Modern Sans", "feel": "Clean, trustworthy, professional" },
+    { "key": "classic", "name": "Classic Serif", "feel": "Heritage, scholarly, timeless" },
+    { "key": "calligraphy", "name": "Arabic Calligraphy", "feel": "Traditional, Islamic, elegant" },
+    { "key": "soft_round", "name": "Soft Rounded", "feel": "Gentle, approachable, warm (kids content)" },
+    { "key": "bold_display", "name": "Bold Display", "feel": "Strong, confident, commanding" },
+    { "key": "editorial", "name": "Editorial", "feel": "Magazine quality, academic" }
+  ],
+  "layouts": [
+    { "key": "centered", "name": "Centered", "feel": "Course-focused, classic hero" },
+    { "key": "left_right", "name": "Left-Right Split", "feel": "Modern, balanced, structured" },
+    { "key": "top_bottom", "name": "Top-Bottom Split", "feel": "Story flow, narrative" },
+    { "key": "diagonal", "name": "Diagonal Cut", "feel": "Energetic, bold, dynamic" },
+    { "key": "frame", "name": "Framed", "feel": "Premium, contained, refined" },
+    { "key": "asymmetric", "name": "Asymmetric", "feel": "Creative, editorial, artistic" },
+    { "key": "grid", "name": "Grid Cards", "feel": "Course catalog, organized" },
+    { "key": "full_bleed", "name": "Full Bleed", "feel": "Immersive, mosque imagery" },
+    { "key": "minimal", "name": "Ultra Minimal", "feel": "Clean, zen, spiritual" }
+  ],
+  "cameras": [
+    { "key": "eye_level", "name": "Eye Level", "feel": "Honest, trustworthy, classic" },
+    { "key": "close_detail", "name": "Close-up Detail", "feel": "Quran text, calligraphy focus" },
+    { "key": "wide_angle", "name": "Wide Angle", "feel": "Mosque, classroom, community" },
+    { "key": "overhead", "name": "Overhead / Flat Lay", "feel": "Books, study setup, organized" },
+    { "key": "macro", "name": "Macro Detail", "feel": "Arabic text, illumination" },
+    { "key": "low_angle", "name": "Low Angle", "feel": "Inspiring, monumental" },
+    { "key": "students", "name": "Students Learning", "feel": "Community, engagement, real" }
+  ],
+  "lightings": [
+    { "key": "soft_natural", "name": "Soft Natural", "feel": "Warm, inviting, organic" },
+    { "key": "golden_hour", "name": "Golden Hour", "feel": "Spiritual, warm, peaceful" },
+    { "key": "lantern_glow", "name": "Lantern Glow", "feel": "Islamic, warm, Ramadan atmosphere" },
+    { "key": "studio_softbox", "name": "Studio Softbox", "feel": "Clean, professional, polished" },
+    { "key": "rim_light", "name": "Rim Light", "feel": "Glowing, ethereal, spiritual" },
+    { "key": "backlit", "name": "Backlit", "feel": "Atmospheric, mosque silhouettes" },
+    { "key": "night_sky", "name": "Night Sky", "feel": "Celestial, spiritual, moonlight" }
+  ],
+  "backgrounds": [
+    { "key": "mosque_interior", "name": "Mosque Interior", "feel": "Sacred, architectural, spiritual" },
+    { "key": "geometric_pattern", "name": "Geometric Pattern", "feel": "Islamic art, ornamental" },
+    { "key": "calligraphy_bg", "name": "Calligraphy Background", "feel": "Traditional, elegant" },
+    { "key": "dark_gradient", "name": "Dark Gradient", "feel": "Modern, sleek, minimal" },
+    { "key": "green_gradient", "name": "Green Gradient", "feel": "Islamic identity, fresh" },
+    { "key": "book_texture", "name": "Book / Quran Pages", "feel": "Educational, scholarly" },
+    { "key": "nature_peaceful", "name": "Nature / Garden", "feel": "Peaceful, reflective" },
+    { "key": "marble_light", "name": "Light Marble", "feel": "Clean, premium, bright" },
+    { "key": "abstract_gold", "name": "Abstract Gold", "feel": "Premium, flowing" },
+    { "key": "night_sky", "name": "Starry Night", "feel": "Celestial, spiritual" }
+  ],
+  "visualStories": [
+    { "key": "morning_recitation", "name": "Morning Recitation", "feel": "Daily routine, peaceful start" },
+    { "key": "study_session", "name": "Study Session", "feel": "Focused, learning environment" },
+    { "key": "family_learning", "name": "Family Learning", "feel": "Parent-child, warm, together" },
+    { "key": "mosque_visit", "name": "Mosque Visit", "feel": "Community, spiritual gathering" },
+    { "key": "online_learning", "name": "Online Learning", "feel": "Tech-forward, modern, app" },
+    { "key": "teacher_student", "name": "Teacher & Student", "feel": "Connection, guidance, mentorship" },
+    { "key": "children_learning", "name": "Children Learning", "feel": "Fun, engaging, colorful" },
+    { "key": "ramadan", "name": "Ramadan", "feel": "Spiritual, reflective, crescent" },
+    { "key": "eid_celebration", "name": "Eid Celebration", "feel": "Festive, joyous, community" },
+    { "key": "travel_quran", "name": "Travel with Quran", "feel": "Portable, learn anywhere" },
+    { "key": "night_study", "name": "Night Study", "feel": "Dedicated, focused, lantern light" },
+    { "key": "community", "name": "Community", "feel": "Togetherness, Ummah, global" }
+  ],
+  "categories": [
+    { "key": "QE-TT", "name": "Tajweed Tips", "personality": "Practical rules, pronunciation guides, clear examples", "courseAllowed": true },
+    { "key": "QE-QK", "name": "Quran Knowledge", "personality": "Tafsir insights, verse explanations, scholarly", "courseAllowed": true },
+    { "key": "QE-IP", "name": "Islamic Principles", "personality": "Core beliefs, Pillars, foundational teachings", "courseAllowed": true },
+    { "key": "QE-HW", "name": "Hadith & Wisdom", "personality": "Quotation style, elegant calligraphy, scholarly", "courseAllowed": false },
+    { "key": "QE-SL", "name": "Spiritual Living", "personality": "Daily practices, dua, azkar, reflective", "courseAllowed": false },
+    { "key": "QE-KS", "name": "Kids Special", "personality": "Fun, colorful, age-appropriate, engaging", "courseAllowed": true },
+    { "key": "QE-AC", "name": "App Features", "personality": "Tech-forward, modern, app screenshots", "courseAllowed": false },
+    { "key": "QE-TS", "name": "Testimonials", "personality": "Student stories, success, community", "courseAllowed": false },
+    { "key": "QE-SE", "name": "Seasonal (Ramadan/Eid)", "personality": "Timely, festive, spiritual atmosphere", "courseAllowed": false }
+  ],
+  "textDensities": [
+    { "key": "minimal", "name": "Minimal", "desc": "Headline + CTA only — clean, high-impact. NO subheadline, NO body text", "sub": false, "body": false, "bodyMax": 0 },
+    { "key": "standard", "name": "Standard", "desc": "Headline + subheadline + CTA — balanced approach", "sub": true, "body": false, "bodyMax": 0 },
+    { "key": "detailed", "name": "Detailed", "desc": "Headline + subheadline + 2 body lines + CTA — more context", "sub": true, "body": true, "bodyMax": 2 },
+    { "key": "rich", "name": "Rich", "desc": "Headline + subheadline + 4 body lines + CTA — full story", "sub": true, "body": true, "bodyMax": 4 }
+  ]
+}

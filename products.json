@@ -1,0 +1,314 @@
+[
+  {
+    "id": "basic-islamic",
+    "name": "Basic Islamic Concepts",
+    "tagline": "Foundation of Faith",
+    "labels": ["Foundation", "Beginner"],
+    "subcategory": "Islamic Studies",
+    "category_code": "QE-IP",
+    "marketing_angle": "Build a strong foundation in Islamic beliefs, worship, and daily practices. Perfect for beginners seeking authentic knowledge.",
+    "description": "A comprehensive introduction to Islamic beliefs, worship, character, and daily practices. Covers Articles of Faith, Pillars of Islam, Islamic Ethics, Manners and Daily Duas, and Introduction to Fiqh (Jurisprudence).",
+    "slug": "basic-islamic-concepts",
+    "course_type": "Online Course",
+    "audience": "All Ages",
+    "level": "Beginner",
+    "topics": [
+      "Articles of Faith and Their Significance",
+      "Pillars of Islam: Practical Application",
+      "Islamic Ethics, Manners and Daily Duas",
+      "Introduction to Fiqh (Jurisprudence)"
+    ],
+    "benefits": [
+      "Comprehensive Islamic Foundation",
+      "Structured Step-by-Step Learning",
+      "Qualified Quran Teachers",
+      "Flexible Online Schedule",
+      "Progress Tracking"
+    ],
+    "knowledge": {
+      "subject": "Islamic Studies",
+      "inspiration": "Building authentic Islamic knowledge from the ground up",
+      "duration": "8-12 Weeks",
+      "format": "Live Online Sessions",
+      "level": "Beginner",
+      "ideal_age": { "min": 8, "max": 60 },
+      "personality": ["Seeker", "Beginner", "Family-Oriented"],
+      "occasions": ["New Muslim", "Children Education", "Adult Learning", "Family Study"],
+      "emotional_keywords": ["Faith", "Foundation", "Growth", "Knowledge"],
+      "visual_keywords": ["Quran", "Learning", "Peace", "Community"],
+      "social_hashtags": ["QuranEducatorsAcademy", "LearnIslam", "IslamicEducation", "BasicIslamicConcepts", "Faith"],
+      "dynamic_ctas": ["Enroll Now", "Download App", "Start Learning"]
+    },
+    "ai": {
+      "mood": "Serene Educational",
+      "lighting": "Soft Natural",
+      "background": ["Mosque Interior", "Book Pages", "Green Gradient"],
+      "composition": "Course Showcase",
+      "cta": "Enroll Now"
+    },
+    "assets": {
+      "course_page": "https://quraneducatorsacademy.blogspot.com/#courses",
+      "hero_image": "assets/courses/basic-islamic-concepts.png"
+    }
+  },
+  {
+    "id": "elementary-quran",
+    "name": "Elementary Quran Reading",
+    "tagline": "Read the Quran with Confidence",
+    "labels": ["Beginner", "Essential"],
+    "subcategory": "Quran Reading",
+    "category_code": "QE-TT",
+    "marketing_angle": "Learn Arabic letters, pronunciation, Makharij, Harakat, Madd, and basic Tajweed from the ground up.",
+    "description": "Master the fundamentals of Quran reading with proper pronunciation. Covers Arabic Alphabet and Basic Pronunciation, Makharij (Points of Articulation), Harakat and Madd Rules, and Basic Tajweed for Beginners.",
+    "slug": "elementary-quran-reading",
+    "course_type": "Online Course",
+    "audience": "All Ages",
+    "level": "Beginner",
+    "topics": [
+      "Arabic Alphabet and Basic Pronunciation",
+      "Makharij (Points of Articulation)",
+      "Harakat and Madd Rules",
+      "Basic Tajweed for Beginners"
+    ],
+    "benefits": [
+      "Read Quran Independently",
+      "Proper Arabic Pronunciation",
+      "Foundational Tajweed Skills",
+      "Personalized Teacher Guidance",
+      "Flexible Learning Pace"
+    ],
+    "knowledge": {
+      "subject": "Quran Reading",
+      "inspiration": "Opening the door to Quranic literacy for everyone",
+      "duration": "10-14 Weeks",
+      "format": "Live Online Sessions",
+      "level": "Beginner",
+      "ideal_age": { "min": 5, "max": 60 },
+      "personality": ["Beginner", "Dedicated", "Family-Oriented"],
+      "occasions": ["Children Learning", "New Muslims", "Adult Beginners", "Homeschool"],
+      "emotional_keywords": ["Confidence", "Progress", "Achievement", "Connection"],
+      "visual_keywords": ["Quran Text", "Arabic Letters", "Learning", "Growth"],
+      "social_hashtags": ["QuranEducatorsAcademy", "LearnQuran", "QuranReading", "Tajweed", "ArabicLearning"],
+      "dynamic_ctas": ["Enroll Now", "Download App", "Start Reading"]
+    },
+    "ai": {
+      "mood": "Warm Educational",
+      "lighting": "Golden Hour",
+      "background": ["Quran Pages", "Geometric Pattern", "Warm Light"],
+      "composition": "Learning Journey",
+      "cta": "Start Learning"
+    },
+    "assets": {
+      "course_page": "https://quraneducatorsacademy.blogspot.com/#courses",
+      "hero_image": "assets/courses/elementary-quran-reading.png"
+    }
+  },
+  {
+    "id": "hifz",
+    "name": "Memorizing Quran (Hifz)",
+    "tagline": "Commit the Quran to Memory",
+    "labels": ["Advanced", "Premium"],
+    "subcategory": "Quran Memorization",
+    "category_code": "QE-QK",
+    "marketing_angle": "Structured memorization plans with revision techniques and expert teacher guidance. Achieve your Hifz goals with proven methods.",
+    "description": "A comprehensive Hifz program with personalized schedules, revision techniques, and expert teacher guidance. Includes Personalized Hifz Schedule, Revision and Retention Techniques, Regular Assessment and Tracking, and Teacher-led Memorization Sessions.",
+    "slug": "memorizing-quran-hifz",
+    "course_type": "Online Course",
+    "audience": "Dedicated Learners",
+    "level": "Advanced",
+    "topics": [
+      "Personalized Hifz Schedule",
+      "Revision and Retention Techniques",
+      "Regular Assessment and Tracking",
+      "Teacher-led Memorization Sessions"
+    ],
+    "benefits": [
+      "Personalized Memorization Plan",
+      "Proven Retention Techniques",
+      "Regular Progress Assessment",
+      "Expert Teacher Support",
+      "Flexible Daily Schedule"
+    ],
+    "knowledge": {
+      "subject": "Quran Memorization",
+      "inspiration": "The blessed journey of committing Allah's words to heart",
+      "duration": "Ongoing (1-3 Years)",
+      "format": "Daily Live Sessions",
+      "level": "Advanced",
+      "ideal_age": { "min": 10, "max": 45 },
+      "personality": ["Dedicated", "Disciplined", "Spiritual"],
+      "occasions": ["Hifz Journey", "Islamic Education", "Personal Development", "Spiritual Growth"],
+      "emotional_keywords": ["Dedication", "Blessing", "Achievement", "Spiritual Connection"],
+      "visual_keywords": ["Quran", "Memorization", "Focus", "Devotion"],
+      "social_hashtags": ["QuranEducatorsAcademy", "Hifz", "MemorizeQuran", "QuranJourney", "IslamicEducation"],
+      "dynamic_ctas": ["Begin Hifz", "Download App", "Start Your Journey"]
+    },
+    "ai": {
+      "mood": "Spiritual Devoted",
+      "lighting": "Soft Natural",
+      "background": ["Quran Open", "Mosque Interior", "Peaceful Light"],
+      "composition": "Focused Study",
+      "cta": "Begin Hifz"
+    },
+    "assets": {
+      "course_page": "https://quraneducatorsacademy.blogspot.com/#courses",
+      "hero_image": "assets/courses/memorizing-quran-hifz.png"
+    }
+  },
+  {
+    "id": "quran-kids",
+    "name": "Quran Course for Kids",
+    "tagline": "Fun Quran Learning for Young Minds",
+    "labels": ["Kids", "Fun Learning"],
+    "subcategory": "Children Education",
+    "category_code": "QE-KS",
+    "marketing_angle": "Age-appropriate lessons designed to make Quran learning engaging and enjoyable for young learners.",
+    "description": "Specialized Quran course for children with fun, interactive lessons. Includes Fun and Interactive Lessons, Age-appropriate Teaching Methods, Basic Quran Reading and Pronunciation, and Islamic Stories and Activities.",
+    "slug": "quran-course-for-kids",
+    "course_type": "Online Course",
+    "audience": "Children (5-12)",
+    "level": "Kids",
+    "topics": [
+      "Fun and Interactive Lessons",
+      "Age-appropriate Teaching Methods",
+      "Basic Quran Reading and Pronunciation",
+      "Islamic Stories and Activities"
+    ],
+    "benefits": [
+      "Engaging Interactive Lessons",
+      "Safe Learning Environment",
+      "COPPA Compliant",
+      "Parent Progress Dashboard",
+      "Fun Islamic Activities"
+    ],
+    "knowledge": {
+      "subject": "Quran for Kids",
+      "inspiration": "Nurturing young hearts with love for the Quran",
+      "duration": "Ongoing",
+      "format": "Live Interactive Sessions",
+      "level": "Kids",
+      "ideal_age": { "min": 5, "max": 12 },
+      "personality": ["Fun", "Engaging", "Safe"],
+      "occasions": ["Children Education", "Homeschool", "Weekend Learning", "After School"],
+      "emotional_keywords": ["Joy", "Discovery", "Growth", "Fun"],
+      "visual_keywords": ["Colorful", "Playful", "Children", "Learning"],
+      "social_hashtags": ["QuranEducatorsAcademy", "QuranForKids", "KidsLearning", "IslamicEducation", "ChildEducation"],
+      "dynamic_ctas": ["Enroll Your Child", "Download App", "Start Today"]
+    },
+    "ai": {
+      "mood": "Fun Educational",
+      "lighting": "Bright Natural",
+      "background": ["Colorful Classroom", "Playful Elements", "Warm Colors"],
+      "composition": "Kid-Friendly",
+      "cta": "Enroll Now"
+    },
+    "assets": {
+      "course_page": "https://quraneducatorsacademy.blogspot.com/#courses",
+      "hero_image": "assets/courses/quran-course-for-kids.png"
+    }
+  },
+  {
+    "id": "tajweed",
+    "name": "Tajweed ul Quran",
+    "tagline": "Master the Art of Recitation",
+    "labels": ["Intermediate", "Essential"],
+    "subcategory": "Quran Recitation",
+    "category_code": "QE-TT",
+    "marketing_angle": "Master the rules of Tajweed and improve fluency and accuracy in Quran recitation.",
+    "description": "Comprehensive Tajweed course covering all rules with practical recitation practice. Includes Comprehensive Tajweed Rules, Practical Recitation Practice, Advanced Pronunciation Techniques, and Fluency and Accuracy Training.",
+    "slug": "tajweed-ul-quran",
+    "course_type": "Online Course",
+    "audience": "Intermediate Learners",
+    "level": "Intermediate",
+    "topics": [
+      "Comprehensive Tajweed Rules",
+      "Practical Recitation Practice",
+      "Advanced Pronunciation Techniques",
+      "Fluency and Accuracy Training"
+    ],
+    "benefits": [
+      "Master Tajweed Rules",
+      "Perfect Pronunciation",
+      "Beautiful Recitation",
+      "Expert Teacher Guidance",
+      "Practice with Feedback"
+    ],
+    "knowledge": {
+      "subject": "Tajweed",
+      "inspiration": "Perfecting the recitation of Allah's words",
+      "duration": "12-16 Weeks",
+      "format": "Live Online Sessions",
+      "level": "Intermediate",
+      "ideal_age": { "min": 12, "max": 55 },
+      "personality": ["Dedicated", "Perfectionist", "Spiritual"],
+      "occasions": ["Quran Improvement", "Recitation Practice", "Islamic Learning", "Spiritual Growth"],
+      "emotional_keywords": ["Mastery", "Beauty", "Precision", "Devotion"],
+      "visual_keywords": ["Tajweed Rules", "Recitation", "Quran", "Elegance"],
+      "social_hashtags": ["QuranEducatorsAcademy", "Tajweed", "QuranRecitation", "LearnTajweed", "IslamicEducation"],
+      "dynamic_ctas": ["Master Tajweed", "Download App", "Improve Recitation"]
+    },
+    "ai": {
+      "mood": "Elegant Scholarly",
+      "lighting": "Studio Softbox",
+      "background": ["Quran Text", "Geometric Pattern", "Deep Green"],
+      "composition": "Focused Learning",
+      "cta": "Start Tajweed"
+    },
+    "assets": {
+      "course_page": "https://quraneducatorsacademy.blogspot.com/#courses",
+      "hero_image": "assets/courses/tajweed-ul-quran.png"
+    }
+  },
+  {
+    "id": "advanced-studies",
+    "name": "Advanced Quran Studies",
+    "tagline": "Deepen Your Understanding",
+    "labels": ["Advanced", "Premium"],
+    "subcategory": "Quran Studies",
+    "category_code": "QE-QK",
+    "marketing_angle": "For students seeking deeper understanding and advanced recitation skills of the Holy Quran.",
+    "description": "Advanced-level Quran studies covering interpretation, recitation styles, and thematic study. Includes In-depth Quran Interpretation, Advanced Recitation Styles, Thematic Study of the Quran, and Context and Asbab al-Nuzul.",
+    "slug": "advanced-quran-studies",
+    "course_type": "Online Course",
+    "audience": "Advanced Learners",
+    "level": "Advanced",
+    "topics": [
+      "In-depth Quran Interpretation",
+      "Advanced Recitation Styles",
+      "Thematic Study of the Quran",
+      "Context and Asbab al-Nuzul"
+    ],
+    "benefits": [
+      "Deep Quranic Understanding",
+      "Multiple Recitation Styles",
+      "Scholarly Interpretation",
+      "Contextual Knowledge",
+      "Expert Guidance"
+    ],
+    "knowledge": {
+      "subject": "Advanced Quran Studies",
+      "inspiration": "Unlocking the deeper meanings of the Holy Quran",
+      "duration": "16-24 Weeks",
+      "format": "Live Online Sessions",
+      "level": "Advanced",
+      "ideal_age": { "min": 18, "max": 60 },
+      "personality": ["Scholarly", "Dedicated", "Intellectual"],
+      "occasions": ["Advanced Learning", "Islamic Scholarship", "Deep Study", "Academic Pursuit"],
+      "emotional_keywords": ["Wisdom", "Depth", "Understanding", "Mastery"],
+      "visual_keywords": ["Scholarly", "Quran", "Interpretation", "Knowledge"],
+      "social_hashtags": ["QuranEducatorsAcademy", "AdvancedQuran", "QuranStudies", "IslamicScholarship", "DeepLearning"],
+      "dynamic_ctas": ["Join Advanced Studies", "Download App", "Deepen Knowledge"]
+    },
+    "ai": {
+      "mood": "Scholarly Premium",
+      "lighting": "Warm Scholarly",
+      "background": ["Library", "Ancient Books", "Warm Study"],
+      "composition": "Academic Excellence",
+      "cta": "Join Now"
+    },
+    "assets": {
+      "course_page": "https://quraneducatorsacademy.blogspot.com/#courses",
+      "hero_image": "assets/courses/advanced-quran-studies.png"
+    }
+  }
+]
